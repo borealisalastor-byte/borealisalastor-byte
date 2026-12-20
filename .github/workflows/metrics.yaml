@@ -31,3 +31,44 @@ jobs:
           plugin_languages_aliases: Jupyter Notebook:Python
           config_padding: 0, 8 + 11%
           config_order: base.header, base.activity+community, languages
+      - name: Show stars earned and languages across original repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64, collections, html, json, os, re, subprocess
+          import xml.etree.ElementTree as ET
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api',path]))
+          repo = os.environ['GITHUB_REPOSITORY']
+          path = 'repos/' + repo + '/contents/metrics.left.svg'
+          data = api(path)
+          svg = base64.b64decode(data['content']).decode()
+          stars = 0
+          counts = collections.Counter()
+          for item in api('users/borealisalastor-byte/repos?type=owner&per_page=100'):
+              if not item['fork'] and not item['private']:
+                  stars += item["stargazers_count"]
+                  counts.update(api('repos/' + item['full_name'] + '/languages'))
+          for key in ['HTML','TeX','CMake']:
+              counts.pop(key,None)
+          total = sum(counts.values())
+          assert total
+          colors = {'Python':'#3572a5','JavaScript':'#e5c433','CSS':'#663399'}
+          bar = legend = ''
+          for name,n in counts.most_common(4):
+              p = 100*n/total
+              if p < 1: continue
+              c = colors.get(name,'#8696ad')
+              bar += f'<span style="display:block;background:{c};flex:{n}"></span>'
+              legend += f'<span style="margin:0 6px"><b style="color:{c}">●</b> {html.escape(name)} {p:.1f}%</span>'
+          start = svg.index('</h3>',svg.index('Most used languages')) + 5
+          end = svg.index('<footer',start)
+          svg = svg[:start] + f'<div style="display:flex;width:100%;height:7px;border-radius:5px;overflow:hidden;margin:5px 0">{bar}</div><div style="font-size:12px">{legend}</div></section>' + svg[end:]
+          svg = re.sub(r'[0-9]+ Languages',str(len(counts))+' Languages',svg,count=1)
+          svg = svg.replace('<footer',f'<div style="margin:10px 5px;color:#777"><b style="color:#d29922">★</b> {stars} stars earned across original public repositories</div><footer',1)
+          print('Stars earned:',stars)
+          svg = re.sub(r'height="([0-9]+)"',lambda m: 'height="%d"' % (int(m[1])+70),svg,count=1)
+          ET.fromstring(svg)
+          body = dict(message='Update stars earned and language shares',sha=data['sha'],content=base64.b64encode(svg.encode()).decode())
+          subprocess.run(['gh','api','--silent','-X','PUT',path,'--input','-'],input=json.dumps(body).encode(),check=True)
