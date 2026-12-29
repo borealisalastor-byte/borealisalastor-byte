@@ -11,7 +11,7 @@
   <a href="mailto:borealisalastor@gmail.com">
     <img src="https://img.shields.io/badge/Email-borealisalastor%40gmail.com-181717?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
   </a>
-  <a href="https://www.kaggle.com/borealisalastor">
+  <a href="https://www.kaggle.com/borealis27">
     <img src="https://img.shields.io/badge/Kaggle-borealisalastor-181717?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle" />
   </a>
   <a href="https://github.com/borealisalastor-byte?tab=followers">
