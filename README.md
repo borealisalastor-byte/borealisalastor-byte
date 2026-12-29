@@ -47,5 +47,5 @@
 <br/>
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=borealisalastor-byte&bg_color=00000000&color=58A6FF&line=58A6FF&point=FFFFFF&area=true&hide_border=true" alt="Contribution Graph" width="100%" />
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=borealisalastor-byte&bg_color=00000000&color=8B949E&line=58A6FF&point=1F6FEB&area=true&hide_border=true" alt="Contribution Graph" width="90%" />
 </div>
