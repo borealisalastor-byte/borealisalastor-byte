@@ -25,7 +25,7 @@
 
 ### Selected Work
 
-- **Computer Vision & Evaluation** — Designing detection, calibration, and benchmarking pipelines in [`ai-vision-lab`](https://github.com/borealisalastor-byte/ai-vision-lab) and [`one-pixel-off`](https://github.com/borealisalastor-byte/one-pixel-off).
+- **Computer Vision & Evaluation** — Designing detection, calibration, and benchmarking pipelines.
 - **Robotics & Simulation** — Building firmware safety gates, wheel telemetry, and deterministic simulation scenarios for autonomous systems.
 - **Open-Source Contributions** — Submitting reliability fixes and performance improvements to [`openclaw/openclaw`](https://github.com/openclaw/openclaw) and [`dataease/SQLBot`](https://github.com/dataease/SQLBot).
 
