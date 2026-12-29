@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Deryck Zhong</h1>
+<h1>borealisalastor</h1>
 
 <p>
   <strong>Machine Learning &amp; Robotics</strong><br/>
