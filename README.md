@@ -43,12 +43,20 @@
 
 ### Activity
 
-<div align="center">
-  <img src="./metrics.left.svg" alt="GitHub Metrics" width="520" />
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=borealisalastor-byte&bg_color=00000000&color=8B949E&line=58A6FF&point=1F6FEB&area=true&hide_border=true" alt="Contribution Graph" width="520" />
-</div>
+<table>
+  <tr>
+    <td width="52%" valign="top">
+      <img src="./metrics.left.svg" alt="GitHub Metrics" width="100%" />
+    </td>
+    <td width="48%" valign="top">
+      <img src="https://github-readme-activity-graph.vercel.app/graph?username=borealisalastor-byte&bg_color=00000000&color=8B949E&line=58A6FF&point=1F6FEB&area=true&hide_border=true" alt="Contribution Graph" width="100%" />
+      <br/><br/>
+      <sub>
+        <strong>Snapshot</strong><br/>
+        • Primary stack: Python, C++, and TypeScript<br/>
+        • Focused on reproducible evals &amp; robotics safety<br/>
+        • Open to CV &amp; open-source collaborations
+      </sub>
+    </td>
+  </tr>
+</table>
